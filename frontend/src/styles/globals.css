@@ -1,0 +1,179 @@
+@custom-variant dark (&:is(.dark *));
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+:root {
+  --font-size: 16px;
+  --background: #F4F6F3;
+  --foreground: #0F1115;
+  --card: #ffffff;
+  --card-foreground: #0F1115;
+  --popover: #ffffff;
+  --popover-foreground: #0F1115;
+  --primary: #0F1115;
+  --primary-foreground: #ffffff;
+  --secondary: #F4F6F3;
+  --secondary-foreground: #0F1115;
+  --muted: #F4F6F3;
+  --muted-foreground: #9CA3AF;
+  --accent: #D7F75B;
+  --accent-foreground: #0F1115;
+  --destructive: #d4183d;
+  --destructive-foreground: #ffffff;
+  --border: rgba(0, 0, 0, 0.1);
+  --input: transparent;
+  --input-background: #F4F6F3;
+  --switch-background: #cbced4;
+  --font-weight-medium: 500;
+  --font-weight-normal: 400;
+  --ring: #D7F75B;
+  --radius: 1.5rem;
+  --sidebar: #ffffff;
+  --sidebar-foreground: #0F1115;
+  --sidebar-primary: #0F1115;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #F4F6F3;
+  --sidebar-accent-foreground: #0F1115;
+  --sidebar-border: rgba(0, 0, 0, 0.1);
+  --sidebar-ring: #D7F75B;
+}
+
+.dark {
+  --background: #0F1115;
+  --foreground: #F4F6F3;
+  --card: #1a1d24;
+  --card-foreground: #F4F6F3;
+  --popover: #1a1d24;
+  --popover-foreground: #F4F6F3;
+  --primary: #F4F6F3;
+  --primary-foreground: #0F1115;
+  --secondary: #1a1d24;
+  --secondary-foreground: #F4F6F3;
+  --muted: #1a1d24;
+  --muted-foreground: #9CA3AF;
+  --accent: #D7F75B;
+  --accent-foreground: #0F1115;
+  --destructive: #d4183d;
+  --destructive-foreground: #ffffff;
+  --border: rgba(255, 255, 255, 0.1);
+  --input: rgba(255, 255, 255, 0.1);
+  --ring: #D7F75B;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-input-background: var(--input-background);
+  --color-switch-background: var(--switch-background);
+  --color-ring: var(--ring);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+}
+
+/**
+ * Base typography. This is not applied to elements which have an ancestor with a Tailwind text class.
+ */
+@layer base {
+  :where(:not(:has([class*=' text-']), :not(:has([class^='text-'])))) {
+    h1 {
+      font-size: 40px;
+      font-weight: 600;
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+    }
+
+    h2 {
+      font-size: 24px;
+      font-weight: 600;
+      line-height: 1.3;
+      letter-spacing: -0.01em;
+    }
+
+    h3 {
+      font-size: 18px;
+      font-weight: 600;
+      line-height: 1.4;
+    }
+
+    h4 {
+      font-size: 16px;
+      font-weight: 500;
+      line-height: 1.5;
+    }
+
+    label {
+      font-size: 14px;
+      font-weight: 500;
+      line-height: 1.5;
+    }
+
+    button {
+      font-size: 14px;
+      font-weight: 500;
+      line-height: 1.5;
+    }
+
+    input {
+      font-size: 14px;
+      font-weight: 400;
+      line-height: 1.5;
+    }
+  }
+}
+
+html {
+  font-size: var(--font-size);
+}
+
+/* Custom animations */
+@keyframes pulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.5;
+  }
+}
+
+.animate-pulse {
+  animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
